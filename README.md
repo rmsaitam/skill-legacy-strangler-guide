@@ -1,5 +1,7 @@
 # legacy-strangler-guide
 
+[![skills.sh](https://skills.sh/b/rmsaitam/legacy-strangler-guide)](https://skills.sh/rmsaitam/legacy-strangler-guide)
+
 An AI agent skill for safely migrating legacy monoliths and tightly coupled modules without downtime, using the **Strangler Fig pattern**.
 
 Instead of allowing agents to suggest risky "big bang" rewrites, this skill enforces an incremental, production-safe workflow: seam mapping, interception, shadow parity testing, canary rollout, instant rollback, and explicit authorization before any cutover. The outcome is a validated `STRANGLER-PLAN.md` artifact.
@@ -96,7 +98,6 @@ agents/openai.yaml                                         Codex agent metadata
 assets/                                                    Icon and logo
 tests/                                                     Validator tests and golden fixture
 README.md                                                  This document
-SECURITY-AUDIT.md                                          Pre-publication security review
 ```
 
 ## Development
@@ -109,7 +110,7 @@ make validate   # validate the plugin structure
 make check      # coverage and validation
 ```
 
-Any change after the security audit requires rerunning the strict validators and regenerating `SECURITY-AUDIT.md` before publication.
+Before publication, rerun `make check` to confirm the plugin structure and artifact contract.
 
 ## License
 

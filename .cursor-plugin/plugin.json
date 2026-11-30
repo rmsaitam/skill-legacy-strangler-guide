@@ -1,0 +1,6 @@
+{
+  "name": "legacy-strangler-guide",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "logo": "./assets/logo.svg"
+}

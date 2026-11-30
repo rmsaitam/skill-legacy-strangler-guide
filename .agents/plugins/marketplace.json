@@ -1,0 +1,11 @@
+{
+  "name": "legacy-strangler-guide",
+  "source": {
+    "source": "local",
+    "path": "./"
+  },
+  "policy": {
+    "access": "AVAILABLE",
+    "install": "ON_INSTALL"
+  }
+}

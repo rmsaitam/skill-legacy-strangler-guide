@@ -1,0 +1,22 @@
+{
+  "name": "legacy-strangler-guide",
+  "version": "0.1.0",
+  "description": "Guides zero-downtime Strangler Fig migrations with seam mapping, interception, parity testing, rollback, and a validated STRANGLER-PLAN.md artifact.",
+  "author": {
+    "name": "Reginaldo (rmsaitam)",
+    "url": "https://github.com/rmsaitam/skill-legacy-strangler-guide"
+  },
+  "homepage": "https://github.com/rmsaitam/skill-legacy-strangler-guide",
+  "repository": "https://github.com/rmsaitam/skill-legacy-strangler-guide",
+  "license": "MIT",
+  "keywords": [
+    "strangler-fig",
+    "legacy-migration",
+    "zero-downtime",
+    "canary",
+    "shadow-traffic",
+    "anti-corruption-layer",
+    "rollback",
+    "parity-testing"
+  ]
+}

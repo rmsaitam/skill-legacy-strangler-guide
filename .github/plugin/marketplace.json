@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "description": "Zero-downtime Strangler Fig migration planning for agent environments.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "legacy-strangler-guide",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

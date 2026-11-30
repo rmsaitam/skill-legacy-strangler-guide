@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace",
+  "name": "legacy-strangler-guide",
+  "owner": {
+    "name": "Reginaldo (rmsaitam)",
+    "url": "https://github.com/rmsaitam"
+  },
+  "plugins": [
+    {
+      "name": "legacy-strangler-guide",
+      "source": "./"
+    }
+  ]
+}

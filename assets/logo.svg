@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+  <rect width="240" height="80" rx="16" fill="#0F766E"/>
+  <path d="M20 58c14-4 21-18 17-31-4-11 4-20 18-23" fill="none" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round"/>
+  <path d="M40 58c16 4 29-6 31-20 2-11 9-16 18-18" fill="none" stroke="#99F6E4" stroke-width="6" stroke-linecap="round"/>
+  <text x="100" y="50" fill="#F8FAFC" font-family="sans-serif" font-size="20">Strangler Guide</text>
+</svg>

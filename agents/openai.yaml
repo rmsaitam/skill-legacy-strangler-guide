@@ -1,0 +1,4 @@
+interface:
+  display_name: "Legacy Strangler Guide"
+  short_description: "Zero-downtime Strangler Fig migration planning"
+  default_prompt: "Use $legacy-strangler-guide to map a seam, write STRANGLER-PLAN.md, and validate parity and rollback before any cutover."

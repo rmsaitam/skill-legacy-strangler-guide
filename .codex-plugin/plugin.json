@@ -1,7 +1,7 @@
 {
   "name": "legacy-strangler-guide",
   "version": "0.1.0",
-  "description": "Guides zero-downtime Strangler Fig migrations with seam mapping, interception, parity testing, rollback, and a validated STRANGLER-PLAN.md artifact.",
+  "description": "Plans zero-downtime Strangler Fig migrations with seam mapping, interception, parity testing, rollback, and a validated STRANGLER-PLAN.md artifact; applies application code only and never executes traffic, data, or infrastructure changes.",
   "author": {
     "name": "Reginaldo (rmsaitam)",
     "url": "https://github.com/rmsaitam/skill-legacy-strangler-guide"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Legacy Strangler Guide",
     "shortDescription": "Zero-downtime Strangler Fig migration planning",
-    "longDescription": "Maps seams, selects an interception layer, defines shadow and canary parity checks, requires explicit authorization, and validates a STRANGLER-PLAN.md artifact before any cutover.",
+    "longDescription": "Maps seams, selects an interception layer, defines shadow and canary parity checks, requires explicit authorization, and validates a STRANGLER-PLAN.md artifact before any cutover. Applies only application-code changes; never shifts traffic, changes data, or decommissions.",
     "developerName": "Reginaldo (rmsaitam)",
     "category": "Developer Tools",
     "capabilities": [
@@ -35,7 +35,7 @@
     "defaultPrompt": [
       "Use legacy-strangler-guide to plan a zero-downtime extraction and write STRANGLER-PLAN.md",
       "Validate the STRANGLER-PLAN.md in this repository",
-      "Propose a rollback strategy without shifting traffic"
+      "Document a rollback strategy without shifting traffic"
     ],
     "brandColor": "#0F766E",
     "composerIcon": "./assets/icon.svg",

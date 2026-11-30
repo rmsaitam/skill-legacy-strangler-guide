@@ -1,6 +1,6 @@
 # Plan Contract
 
-Use this reference during **Gate 4** when writing `STRANGLER-PLAN.md`. The validator enforces the headings, order, labels, status, and presence of all four rollout stages.
+Use this reference during **Gate 4** when writing `STRANGLER-PLAN.md`. The validator enforces the headings, order, labels, status, and presence of all four rollout stages. The four stages document the intended rollout for the operator; the skill never executes them.
 
 ## Canonical template
 

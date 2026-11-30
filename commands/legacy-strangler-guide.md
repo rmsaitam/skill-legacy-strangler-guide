@@ -14,7 +14,7 @@ Invoke the `legacy-strangler-guide` skill in Plan mode. Analyze the target compo
 - Classify coupling as `Low`, `Medium`, or `High` and record the full `Seam Boundary` with readers and writers.
 - Define an interception mechanism, an Anti-Corruption Layer when needed, and a rollback switch.
 - Include all four rollout stages and concrete `Parity Test Criteria`, `Observability`, and `Rollback Trigger & Action`.
-- Change no code, flip no flag, and shift no traffic; every change requires explicit `authorization` after the plan is read.
+- This mode only writes the plan; it edits no code and performs no traffic, flag, data, or infrastructure change. Code edits require explicit `authorization` and happen only in Apply mode.
 - Before finishing, run:
 
   ```bash

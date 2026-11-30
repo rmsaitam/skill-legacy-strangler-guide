@@ -6,12 +6,12 @@ Use this reference in **Gate 5** and **Gate 7**. It mirrors the validator and pr
 
 Ask exactly this question in a separate short message after delivering the plan block:
 
-> Do you authorize applying only the changes and cutover steps described in STRANGLER-PLAN.md, in the exact order and scope listed there?
+> Do you authorize applying only the code changes described in STRANGLER-PLAN.md inside the repository, with no traffic shift, flag flip, proxy or gateway change, destructive data change, deployment, or decommission?
 
 * Wait for an explicit "yes".
-* A partial "yes" narrows the scope to the accepted stages only.
+* A partial "yes" narrows the code scope to the accepted slice only.
 * "Maybe", "looks good", or silence is not authorization.
-* Do not begin Gate 6 before authorization.
+* Do not edit code before authorization. The skill never executes operational steps, even after a "yes".
 
 ## Validator command
 
@@ -49,7 +49,7 @@ python3 skills/legacy-strangler-guide/scripts/validate_plan.py STRANGLER-PLAN.md
 - [ ] No `TODO`, `TBD`, `FIXME`, `[insert`, `<placeholder`, `TO FILL`, `lorem ipsum`, `[Fill`, `[Describe`, `[Paste`, or `[e.g.`.
 - [ ] No live token, password, key, JWT, or bearer header; use `[REDACTED]`.
 - [ ] No `LGTM`, `Ship it`, or `Approved for merge`.
-- [ ] Destructive SQL appears only with recorded authorization evidence.
+- [ ] Destructive SQL is documented only as an operator-run step with recorded authorization; the skill never executes it.
 - [ ] Prose is in the user's language; headings and labels stay literal in English.
 
 ## Validation after edits

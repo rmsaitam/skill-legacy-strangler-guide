@@ -1,4 +1,4 @@
 {
   "name": "legacy-strangler-guide",
-  "description": "Guides zero-downtime Strangler Fig migrations with seam mapping, interception, parity testing, rollback, and a validated STRANGLER-PLAN.md artifact."
+  "description": "Plans zero-downtime Strangler Fig migrations with seam mapping, interception, parity testing, rollback, and a validated STRANGLER-PLAN.md artifact; applies application code only and never executes traffic, data, or infrastructure changes."
 }

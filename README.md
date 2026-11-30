@@ -4,7 +4,7 @@
 
 An AI agent skill for safely migrating legacy monoliths and tightly coupled modules without downtime, using the **Strangler Fig pattern**.
 
-Instead of allowing agents to suggest risky "big bang" rewrites, this skill enforces an incremental, production-safe workflow: seam mapping, interception, shadow parity testing, canary rollout, instant rollback, and explicit authorization before any cutover. The outcome is a validated `STRANGLER-PLAN.md` artifact.
+Instead of allowing agents to suggest risky "big bang" rewrites, this skill enforces an incremental, production-safe workflow: seam mapping, interception design, shadow parity checks, a documented canary rollout with instant rollback, and explicit authorization before any code edit. The outcome is a validated `STRANGLER-PLAN.md` artifact plus, after authorization, application-code changes only. Traffic shifts, flag flips, data changes, deployments, and decommission are documented as operator handoffs and never executed by the skill.
 
 ## Install
 
@@ -23,7 +23,7 @@ The agent will automatically trigger this skill when you ask for help with:
 - extracting endpoints, services, or background jobs from a legacy monolith;
 - planning zero-downtime database or API migrations;
 - designing an Anti-Corruption Layer around messy legacy schemas;
-- setting up shadow traffic, canary reads, dual-write, or CDC parity checks;
+- planning shadow traffic, canary reads, dual-write, or CDC parity checks;
 - splitting a tightly coupled migration into reversible slices.
 
 ## How it works
@@ -34,9 +34,9 @@ The skill guides the agent through seven mandatory gates:
 2. **Repository patterns:** record real test, lint, typecheck, and coverage commands from repository configuration.
 3. **Seam mapping:** classify coupling as `Low`, `Medium`, or `High` and document inputs, outputs, side effects, and shared data.
 4. **Plan:** write `STRANGLER-PLAN.md` with the exact contract and validate it.
-5. **Authorization:** require explicit approval of the exact scope before any traffic shift or data change.
-6. **Incremental application:** one seam and one stage at a time, with parity tests before canary reads.
-7. **Validation:** real commands, at least 80% coverage or a declared limitation, and an executable rollback action.
+5. **Authorization:** require explicit approval of the exact code scope before editing anything; operational steps are never executed by the skill.
+6. **Incremental application:** edit application code and tests for one seam and one slice at a time, with parity tests first. Traffic, flags, data, infrastructure, and decommission stay with the operator.
+7. **Validation:** real commands, at least 80% coverage or a declared limitation, and a documented rollback action.
 
 ## Example prompt and output
 
@@ -49,9 +49,9 @@ The skill guides the agent through seven mandatory gates:
 - **Seam Boundary Table:** isolates tax calculation as a stateless `Low` coupling seam, separate from database writes and the confirmation email.
 - **Interception strategy:** introduces a branch by abstraction inside `checkout.php`, controlled by a feature flag with a tested legacy fallback.
 - **Shadow validation:** calls the new tax service asynchronously with a strict timeout, mutes side effects, and logs cent-level rounding diffs with secrets redacted.
-- **Go-live checklist:** requires zero unexplained diffs over the stated stability window and an instant flag rollback if P95 latency or 5xx rate regresses.
+- **Rollout checklist:** documents zero unexplained diffs over the stated stability window and an instant flag rollback for the operator.
 
-No traffic is shifted and no table is touched until you explicitly authorize the exact plan.
+The skill edits no operational state. Traffic, flags, data, deployments, and decommission are documented as operator handoffs and never executed.
 
 ## Artifact
 
@@ -83,7 +83,7 @@ python3 skills/legacy-strangler-guide/scripts/validate_plan.py STRANGLER-PLAN.md
 ## Commands
 
 - `legacy-strangler-guide`: analyze and write the plan without changing code.
-- `legacy-strangler-guide-apply`: after explicit authorization, apply only the accepted stage and seam.
+- `legacy-strangler-guide-apply`: after explicit authorization, edit only application code and tests for the accepted slice; never traffic, flags, data, or infrastructure.
 - `legacy-strangler-guide-validate`: validate the artifact without editing it.
 
 ## Repository layout

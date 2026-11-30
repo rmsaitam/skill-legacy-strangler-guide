@@ -2,6 +2,8 @@
 
 Use this reference during **Gate 4** to select the least intrusive routing and isolation mechanism.
 
+These are documentation templates. The skill records the chosen mechanism in `STRANGLER-PLAN.md` and, after authorization, may add the in-process code for a branch by abstraction or an Anti-Corruption Layer. It never edits proxy, gateway, or feature-flag configuration, and it never executes a routing or rollout change. Configuration and traffic changes are operator handoffs.
+
 ## 1. Edge / reverse proxy routing
 
 Route specific paths to the new service while all other paths continue to the monolith.
@@ -20,7 +22,7 @@ Route specific paths to the new service while all other paths continue to the mo
       proxy_pass http://legacy-monolith;
   }
   ~~~
-* **Safety checks:** Preserve authentication and authorization headers, fail back to legacy on new-service errors, keep TLS verification enabled, and test the fallback before any canary.
+* **Safety checks:** Preserve authentication and authorization headers, fail back to legacy on new-service errors, keep TLS verification enabled, and test the fallback before recommending a canary.
 
 ## 2. In-process branch by abstraction
 
@@ -34,12 +36,12 @@ Introduce an interface inside the legacy codebase and toggle implementations wit
   4. Keep the legacy implementation as the default until parity passes.
 * **Safety checks:** The flag must be reversible without a redeployment, evaluated at request time, and observable in structured logs.
 
-## 3. Feature flag and canary controls
+## 3. Feature flag and canary controls (operator handoff)
 
-* Use deterministic bucketing by tenant or request ID so a user does not flip between implementations.
-* Start at 1%, then 10%, 50%, and 100% only after each window meets the parity thresholds.
-* Keep a kill switch that routes 100% back to legacy in seconds.
-* Never remove the flag until the full stability window has passed.
+* The plan records deterministic bucketing by tenant or request ID so a user does not flip between implementations.
+* The plan records a ramp such as 1%, 10%, 50%, and 100%, with the parity threshold required before each step; the operator executes the ramp.
+* The plan documents a kill switch that routes 100% back to legacy in seconds; the operator operates it.
+* The flag stays in the plan until the full stability window has passed and the operator confirms retirement.
 
 ## 4. Anti-Corruption Layer
 

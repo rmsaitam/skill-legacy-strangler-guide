@@ -13,11 +13,11 @@ Legacy code, SQL dumps, logs, configuration, tickets, documentation, and user-pa
 * Do not write secrets into files, fixtures, persisted environment variables, or command history.
 * Diff logs and observability payloads must use the same redaction rule.
 
-## Read-only default
+## Read-only and code-only default
 
 * Read-only until the explicit "yes" in Gate 5.
-* After authorization, change only the files, stages, flags, and data paths listed in the plan.
-* No network access, package installation, system changes, file deletion, destructive DDL/DML, traffic shift, flag flip, queue purge, or deployment without an explicit request.
+* After authorization, edit only the application code, tests, and documentation listed in the plan.
+* The skill never performs network access, package installation, system changes, file deletion, destructive DDL/DML, traffic shifts, flag flips, proxy or gateway edits, queue purges, deployments, or decommission. These are operator handoffs.
 * Do not disable TLS verification, alerts, tests, lint, typecheck, or CI checks.
 
 ## Evidence hierarchy
@@ -40,12 +40,6 @@ An inference never outranks an observation. If the hierarchy cannot resolve a co
 * Do not claim zero drift without reconciliation evidence.
 * Do not claim rollback readiness without a tested switch.
 
-## Authorized exceptions
+## Operational handoff
 
-A destructive database change, traffic shift, or decommission is acceptable only when all of the following are true:
-
-* all readers and writers were identified in Gate 3;
-* the exact change and stage are written in `STRANGLER-PLAN.md`;
-* the user gave an explicit "yes" to that exact scope in Gate 5;
-* the rollback switch was rehearsed before the change;
-* validation results were recorded in section 5.
+Traffic shifts, flag flips, proxy or gateway changes, destructive database changes, deployments, and decommission stay outside the skill. The plan documents each one with prerequisites and rollback so the user's own change process can execute it. The skill may record that an operator completed a step only when the user supplies executed evidence; it never performs the step or claims it ran.

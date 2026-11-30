@@ -1,6 +1,6 @@
 # Parity Testing & Shadow Traffic Reference
 
-Use this reference during **Gate 4** and **Gate 7** to prove behavioral equivalence before and during traffic shifts.
+Use this reference during **Gate 4** and **Gate 7** to prove behavioral equivalence before and during an operator-run rollout. The rules describe test code and plan content; the skill never shifts traffic, writes production data, or operates a flag.
 
 ## 1. Shadow traffic rules
 
@@ -18,13 +18,13 @@ Use this reference during **Gate 4** and **Gate 7** to prove behavioral equivale
 | Warn | Extra fields in the new payload, minor float formatting, harmless header additions | Require an explicit explanation before advancing the canary. |
 | Fail | Missing fields, status-code mismatch, different business totals, null versus empty array, auth or authorization change | Block the rollout and roll back to legacy. |
 
-## 3. Dual-write consistency
+## 3. Dual-write consistency (operator-run)
 
-1. Write to the legacy store and the new store through an idempotent, replayable path.
-2. Run asynchronous reconciliation every 5 to 15 minutes comparing record counts and checksums of critical fields.
-3. Alert on drift, replication lag, and reconciliation failures with structured fields such as `seam`, `tenant_id`, `lag_ms`, and `drift_count`.
-4. Require zero unexplained drift over the planned stability window before stopping writes to the legacy table.
-5. Never delete or rename a legacy table before every reader and writer is confirmed migrated.
+1. The plan describes an idempotent, replayable path that writes to the legacy store and the new store; the operator runs it.
+2. The plan records asynchronous reconciliation every 5 to 15 minutes comparing record counts and checksums of critical fields.
+3. The plan names alerts on drift, replication lag, and reconciliation failures with structured fields such as `seam`, `tenant_id`, `lag_ms`, and `drift_count`.
+4. Zero unexplained drift over the planned stability window is required before the operator stops writes to the legacy table.
+5. The plan never deletes or renames a legacy table before every reader and writer is confirmed migrated; removal is a separate operator change.
 
 ## 4. Redaction in parity artifacts
 
@@ -42,4 +42,4 @@ Define exact, measurable triggers before the first canary:
 * dual-write lag or drift above the agreed bound;
 * any duplicate external side effect.
 
-The rollback action must be a single flag, route, or config change that returns 100% to legacy without a redeployment.
+The plan's rollback action must be documented as a single flag, route, or config change that returns 100% to legacy without a redeployment; the operator executes it.
